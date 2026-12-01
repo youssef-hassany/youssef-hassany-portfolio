@@ -1,190 +1,92 @@
-"use client";
+import type { IconType } from "react-icons";
+import {
+  SiHtml5,
+  SiCss,
+  SiJavascript,
+  SiTypescript,
+  SiReact,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiSass,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiPostgresql,
+  SiPrisma,
+  SiCloudflare,
+} from "react-icons/si";
+import { Database } from "lucide-react";
 
-import React, { useState, useEffect } from "react";
-import { Code, Database, Globe, Server, LucideIcon } from "lucide-react";
+type Skill = { name: string; icon: IconType | typeof Database; color: string };
 
-const Skills: React.FC = () => {
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
-  const [isVisible, setIsVisible] = useState<boolean>(false);
-
-  const skills = [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Tailwind CSS",
-    "Sass",
-    "Node.js",
-    "Express",
-    "MongoDB",
-    "SQL",
-    "Prisma",
-  ];
-
-  const skillCategories: Record<string, string[]> = {
-    Frontend: [
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Next.js",
-      "Tailwind CSS",
-      "Sass",
+const groups: { label: string; note: string; skills: Skill[] }[] = [
+  {
+    label: "Frontend",
+    note: "What I spend most of my time on",
+    skills: [
+      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
+      { name: "CSS3", icon: SiCss, color: "#1572B6" },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "React", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "currentColor" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "Sass", icon: SiSass, color: "#CC6699" },
     ],
-    Backend: ["Node.js", "Express"],
-    Database: ["MongoDB", "SQL", "Prisma"],
-  };
+  },
+  {
+    label: "Backend",
+    note: "Enough to ship a full product",
+    skills: [
+      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+      { name: "Express", icon: SiExpress, color: "currentColor" },
+    ],
+  },
+  {
+    label: "Data and storage",
+    note: "Where everything lives",
+    skills: [
+      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+      { name: "SQL", icon: Database, color: "currentColor" },
+      { name: "Prisma", icon: SiPrisma, color: "currentColor" },
+      { name: "Cloudflare R2", icon: SiCloudflare, color: "#F38020" },
+    ],
+  },
+];
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const getSkillColor = (skill: string, index: number): string => {
-    const colors: string[] = [
-      "from-blue-500 to-purple-600",
-      "from-green-500 to-teal-600",
-      "from-orange-500 to-red-600",
-      "from-pink-500 to-rose-600",
-      "from-indigo-500 to-blue-600",
-      "from-yellow-500 to-orange-600",
-      "from-purple-500 to-pink-600",
-      "from-teal-500 to-green-600",
-    ];
-    return colors[index % colors.length];
-  };
-
-  const getCategoryIcon = (category: string): LucideIcon => {
-    const iconMap: Record<string, LucideIcon> = {
-      Frontend: Globe,
-      Backend: Server,
-      Database: Database,
-    };
-    return iconMap[category] || Code;
-  };
-
+export default function Skills() {
   return (
-    <section className="py-20 bg-white dark:bg-zinc-950 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-zinc-100 mb-4">
-            Technical Skills
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-600 mx-auto mb-6 rounded-full"></div>
-          <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            A comprehensive toolkit of modern technologies I use to bring ideas
-            to life
-          </p>
-        </div>
+    <section id="skills" className="mx-auto max-w-3xl px-6 py-16">
+      <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-16">
-          {skills.map((skill, index) => (
-            <div
-              key={skill}
-              className={`group relative p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 cursor-pointer transform hover:-translate-y-2 hover:shadow-xl dark:hover:shadow-2xl ${
-                isVisible ? "animate-fadeInUp" : "opacity-0"
-              }`}
-              style={{ animationDelay: `${index * 100}ms` }}
-              onMouseEnter={() => setHoveredSkill(skill)}
-              onMouseLeave={() => setHoveredSkill(null)}
-            >
-              {/* Gradient Background on Hover */}
-              <div
-                className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${getSkillColor(
-                  skill,
-                  index
-                )} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
-              ></div>
-
-              {/* Skill Icon */}
-              <div className="relative z-10 flex flex-col items-center">
-                <div
-                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${getSkillColor(
-                    skill,
-                    index
-                  )} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <span className="text-white font-bold text-lg">
-                    {skill.charAt(0).toUpperCase()}
-                  </span>
-                </div>
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 text-center group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-purple-600 group-hover:bg-clip-text transition-all duration-300">
-                  {skill}
-                </h3>
-              </div>
-
-              {/* Hover Effect */}
-              {hoveredSkill === skill && (
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-sm opacity-30 group-hover:opacity-60 transition-opacity duration-300 -z-10"></div>
-              )}
+      <div className="mt-10 space-y-12">
+        {groups.map((group) => (
+          <div key={group.label}>
+            <div className="mb-4 flex items-baseline gap-3">
+              <h3 className="font-semibold">{group.label}</h3>
+              <p className="text-sm text-muted">{group.note}</p>
             </div>
-          ))}
-        </div>
 
-        {/* Categories */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {Object.entries(skillCategories).map(
-            ([category, categorySkills], index) => (
-              <div
-                key={category}
-                className={`p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 ${
-                  isVisible ? "animate-fadeInUp" : "opacity-0"
-                }`}
-                style={{ animationDelay: `${(skills.length + index) * 100}ms` }}
-              >
-                <div className="flex items-center mb-6">
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-r ${getSkillColor(
-                      category,
-                      index
-                    )} flex items-center justify-center mr-4`}
-                  >
-                    {React.createElement(getCategoryIcon(category), {
-                      size: 24,
-                      className: "text-white",
-                    })}
-                  </div>
-                  <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                    {category}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {categorySkills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 text-sm bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-full hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors duration-200"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )
-          )}
-        </div>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {group.skills.map(({ name, icon: Icon, color }) => (
+                <li
+                  key={name}
+                  className="flex items-center gap-3 rounded-xl border border-line bg-soft px-4 py-3.5 transition-colors hover:border-accent"
+                >
+                  <Icon
+                    size={22}
+                    color={color}
+                    aria-hidden
+                    className="shrink-0"
+                  />
+                  <span className="text-[0.95rem] font-medium">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fadeInUp {
-          animation: fadeInUp 0.6s ease-out forwards;
-        }
-      `}</style>
     </section>
   );
-};
-
-export default Skills;
+}
