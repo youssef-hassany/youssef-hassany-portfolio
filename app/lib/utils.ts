@@ -21,6 +21,41 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 1,
+    title: "Tailor",
+    tagline: "AI-powered task management that fits your team.",
+    description:
+      "An AI-powered task management platform that transforms team goals into actionable tasks and recommends suitable members based on their skills, qualifications, workload, and work history.",
+    metrics:
+      "Built around intelligent task generation, team-aware assignment recommendations, and GitHub workflow integration.",
+    built: [
+      "Integrated Google Gemini API to transform natural-language goals into structured task proposals for admin review and approval.",
+      "Developed an intelligent assignment engine that ranks team members based on skills, proficiency levels, qualification scores, workload, availability, and work history.",
+      "Designed a unified task architecture supporting AI-generated, manually created, and GitHub-imported tasks.",
+      "Integrated GitHub App to import repository issues and link them to Tailor tasks.",
+      "Implemented GitHub webhook processing with signature verification, event deduplication, background job queuing, and automated task status updates.",
+      "Designed a relational database architecture for groups, memberships, roles, skills, tasks, and contribution-based qualification scoring.",
+      "Built a points and qualification system that tracks member contributions and informs future task recommendations.",
+    ],
+    stack: [
+      {
+        label: "Frontend",
+        items: ["Next.js", "TypeScript", "Tailwind CSS"],
+      },
+      {
+        label: "Backend and data",
+        items: ["PostgreSQL", "Drizzle ORM"],
+      },
+      {
+        label: "AI and integrations",
+        items: ["Google Gemini API", "GitHub App", "GitHub Webhooks"],
+      },
+    ],
+    image: "/images/tailor.png",
+    liveUrl: "https://tailor.opsh.io",
+    featured: true,
+  },
+  {
     id: 2,
     title: "HatComics",
     tagline: "A social home for comic book fans.",
@@ -39,7 +74,10 @@ export const projects: Project[] = [
       "Stored images and files on Cloudflare R2.",
     ],
     stack: [
-      { label: "Frontend", items: ["Next.js", "TypeScript", "Tailwind CSS"] },
+      {
+        label: "Frontend",
+        items: ["Next.js", "TypeScript", "Tailwind CSS"],
+      },
       {
         label: "Backend and data",
         items: ["PostgreSQL", "Prisma", "Cloudflare R2", "Clerk"],
