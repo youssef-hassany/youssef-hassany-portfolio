@@ -47,18 +47,20 @@ function ProjectCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Open ${project.title} live site`}
-        className="block overflow-hidden rounded-xl border border-line bg-soft"
+        className="block max-w-lg overflow-hidden rounded-xl border border-line bg-soft"
       >
-        <div className="relative aspect-16/10">
-          <Image
-            src={project.image}
-            alt={`${project.title} homepage`}
-            fill
-            priority={priority}
-            sizes="(min-width: 768px) 720px, 100vw"
-            className="object-cover object-top"
-          />
-        </div>
+        <Image
+          src={project.image}
+          alt={`${project.title} homepage`}
+          // Placeholder ratio only; the real image's own ratio is used once
+          // loaded (h-auto), so nothing is cropped.
+          width={1440}
+          height={900}
+          quality={90}
+          priority={priority}
+          sizes="(min-width: 560px) 512px, 100vw"
+          className="block h-auto w-full"
+        />
       </a>
 
       <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

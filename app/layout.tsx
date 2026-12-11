@@ -9,7 +9,7 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-domain.com"),
+  metadataBase: new URL("https://youssef-hassany.opsh.io/"),
   title: {
     default: "Youssef Hassany - Frontend Developer | Portfolio",
     template: "%s | Youssef Hassany - Frontend Developer",
@@ -25,12 +25,14 @@ export const metadata: Metadata = {
     "Web Development",
     "Portfolio",
   ],
-  authors: [{ name: "Youssef Hassany", url: "https://your-domain.com" }],
+  authors: [
+    { name: "Youssef Hassany", url: "https://youssef-hassany.opsh.io/" },
+  ],
   creator: "Youssef Hassany",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://your-domain.com",
+    url: "https://youssef-hassany.opsh.io/",
     title: "Youssef Hassany - Frontend Developer Portfolio",
     description:
       "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies.",
@@ -76,7 +78,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="canonical" href="https://your-domain.com" />
+        <link rel="canonical" href="https://youssef-hassany.opsh.io/" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -85,7 +87,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Youssef Hassany",
               jobTitle: "Frontend Developer",
-              url: "https://your-domain.com",
+              url: "https://youssef-hassany.opsh.io/",
               sameAs: [
                 "https://github.com/yourusername",
                 "https://linkedin.com/in/yourusername",

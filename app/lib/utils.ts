@@ -36,6 +36,7 @@ export const projects: Project[] = [
       "Implemented GitHub webhook processing with signature verification, event deduplication, background job queuing, and automated task status updates.",
       "Designed a relational database architecture for groups, memberships, roles, skills, tasks, and contribution-based qualification scoring.",
       "Built a points and qualification system that tracks member contributions and informs future task recommendations.",
+      "Built a Model Context Protocol (MCP) server enabling AI agents such as Claude Code and Cursor to interact with Tailor, exposing tools to retrieve groups and tasks, generate AI-powered task proposals, suggest assignees, and create, assign, update, and manage tasks through authenticated, permission-controlled operations.",
     ],
     stack: [
       {
