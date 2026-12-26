@@ -29,11 +29,18 @@ export default function Contact() {
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "serviceID",
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "templateID",
         {
+          // EmailJS sends from my own Gmail, which lists these as "me", so the
+          // visitor's name and address go in the subject and message too.
+          subject: `${formData.name} (${formData.email}): ${formData.subject}`,
+          message: `From: ${formData.name} <${formData.email}>\n\n${formData.message}`,
           from_name: formData.name,
           from_email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
           to_email: email,
+          // Names used by EmailJS's stock templates
+          name: formData.name,
+          email: formData.email,
+          title: formData.subject,
+          reply_to: formData.email,
         },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
       );
