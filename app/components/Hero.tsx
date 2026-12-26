@@ -48,16 +48,16 @@ export default function Hero() {
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Youssef Hassany
           </h1>
-          <p className="mt-1 text-muted">Frontend developer in Egypt</p>
+          <p className="mt-1 text-muted">Software developer in Egypt</p>
         </div>
       </div>
 
       <div className="mt-10 max-w-2xl space-y-5 text-lg">
         <p>
-          I&apos;m a frontend developer who cares about interfaces that are
-          fast, accessible and genuinely nice to use. I work mostly with React,
-          Next.js and TypeScript, and I&apos;m comfortable going full-stack with
-          Node.js, PostgreSQL and Prisma when a project needs it.
+          I&apos;m a software developer who loves to build stuff. I like taking
+          an idea all the way to something people can actually use, from the
+          interface down to the database. I work with React, Next.js and
+          TypeScript, along with NestJS, Python and PostgreSQL.
         </p>
       </div>
 

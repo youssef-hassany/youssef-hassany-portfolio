@@ -1,6 +1,6 @@
-# 🚀 Frontend Developer Portfolio
+# 🚀 Software Developer Portfolio
 
-Welcome to my portfolio! I'm a passionate frontend developer with full-stack capabilities, focused on creating engaging, responsive, and user-friendly web applications.
+Welcome to my portfolio! I'm a software developer who loves to build stuff.
 
 ## 👨‍💻 About Me
 
@@ -22,6 +22,8 @@ I specialize in modern web development with a strong foundation in both frontend
 
 - **Node.js** - Server-side JavaScript runtime
 - **Express.js** - Web application framework
+- **NestJS** - Structured Node.js framework for server-side applications
+- **Python** - General-purpose language for backend work and scripting
 - **MongoDB** - NoSQL database for scalable applications
 
 ## 🌟 Featured Projects

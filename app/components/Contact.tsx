@@ -52,8 +52,8 @@ export default function Contact() {
     <section id="contact" className="mx-auto max-w-3xl px-6 py-16">
       <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
       <p className="mt-4 max-w-xl text-lg">
-        I&apos;m open to frontend and full-stack roles. Email is the fastest way
-        to reach me:{" "}
+        I&apos;m open to software developer roles. Email is the fastest way to
+        reach me:{" "}
         <a href="mailto:youssefhassany22@gmail.com" className="link">
           youssefhassany22@gmail.com
         </a>

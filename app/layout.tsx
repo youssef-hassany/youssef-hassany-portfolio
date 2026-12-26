@@ -11,15 +11,17 @@ const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 export const metadata: Metadata = {
   metadataBase: new URL("https://youssef-hassany.opsh.io/"),
   title: {
-    default: "Youssef Hassany - Frontend Developer | Portfolio",
-    template: "%s | Youssef Hassany - Frontend Developer",
+    default: "Youssef Hassany - Software Developer | Portfolio",
+    template: "%s | Youssef Hassany - Software Developer",
   },
   description:
-    "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies. View my portfolio of innovative web applications and get in touch.",
+    "Software developer who loves to build stuff, working with React, Next.js, NestJS and Python. View my projects and get in touch.",
   keywords: [
-    "Frontend Developer",
+    "Software Developer",
     "React Developer",
     "Next.js",
+    "NestJS",
+    "Python",
     "JavaScript",
     "TypeScript",
     "Web Development",
@@ -33,24 +35,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://youssef-hassany.opsh.io/",
-    title: "Youssef Hassany - Frontend Developer Portfolio",
+    title: "Youssef Hassany - Software Developer Portfolio",
     description:
-      "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies.",
+      "Software developer who loves to build stuff, working with React, Next.js, NestJS and Python.",
     siteName: "Youssef Hassany Portfolio",
     images: [
       {
         url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Youssef Hassany - Frontend Developer Portfolio",
+        alt: "Youssef Hassany - Software Developer Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Youssef Hassany - Frontend Developer Portfolio",
+    title: "Youssef Hassany - Software Developer Portfolio",
     description:
-      "Experienced Frontend Developer specializing in React, Next.js, and modern web technologies.",
+      "Software developer who loves to build stuff, working with React, Next.js, NestJS and Python.",
     images: ["/images/og-image.jpg"],
     creator: "@yourusername",
   },
@@ -86,7 +88,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Youssef Hassany",
-              jobTitle: "Frontend Developer",
+              jobTitle: "Software Developer",
               url: "https://youssef-hassany.opsh.io/",
               sameAs: [
                 "https://github.com/yourusername",
@@ -100,6 +102,8 @@ export default function RootLayout({
                 "Next.js",
                 "Tailwind CSS",
                 "Node.js",
+                "NestJS",
+                "Python",
                 "Web Development",
               ],
             }),

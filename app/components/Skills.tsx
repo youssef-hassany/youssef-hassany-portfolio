@@ -10,6 +10,8 @@ import {
   SiSass,
   SiNodedotjs,
   SiExpress,
+  SiNestjs,
+  SiPython,
   SiMongodb,
   SiPostgresql,
   SiPrisma,
@@ -22,7 +24,7 @@ type Skill = { name: string; icon: IconType | typeof Database; color: string };
 const groups: { label: string; note: string; skills: Skill[] }[] = [
   {
     label: "Frontend",
-    note: "What I spend most of my time on",
+    note: "What people see and use",
     skills: [
       { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
       { name: "CSS3", icon: SiCss, color: "#1572B6" },
@@ -36,10 +38,12 @@ const groups: { label: string; note: string; skills: Skill[] }[] = [
   },
   {
     label: "Backend",
-    note: "Enough to ship a full product",
+    note: "What makes it all work",
     skills: [
       { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
       { name: "Express", icon: SiExpress, color: "currentColor" },
+      { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
+      { name: "Python", icon: SiPython, color: "#3776AB" },
     ],
   },
   {

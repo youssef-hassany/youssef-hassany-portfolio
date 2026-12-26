@@ -101,6 +101,8 @@ export const skills = [
   "Sass",
   "Node.js",
   "Express",
+  "NestJS",
+  "Python",
   "MongoDB",
   "SQL",
   "Prisma",
