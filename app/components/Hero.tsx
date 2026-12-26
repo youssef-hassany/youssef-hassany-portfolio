@@ -18,26 +18,25 @@ export default function Hero() {
         aria-hidden
       />
       <CornerWeb className="pointer-events-none absolute right-0 top-0 -z-10 w-44 opacity-45 sm:w-72 lg:w-[34rem]" />
-      <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-52 w-full sm:h-64 lg:h-80" />
+      <Skyline className="city-rise absolute inset-x-0 bottom-0 -z-10 h-52 w-full sm:h-64 lg:h-80" />
 
-      <div className="wrap grid items-center gap-x-12 gap-y-14 pb-36 pt-12 sm:pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:pb-44 lg:pt-10">
+      <div className="wrap grid items-center gap-x-12 gap-y-14 pb-36 pt-28 sm:pt-32 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:pb-44 lg:pt-28">
         <div>
-          <h1 className="font-display origin-bottom-left -skew-x-6 text-[clamp(4.25rem,11.5vw,10rem)] uppercase leading-[0.98] [text-shadow:0.045em_0.045em_0_#0b0e1f]">
-            Youssef
-            <br />
-            Hassany
+          <h1 className="font-display origin-bottom-left -skew-x-6 text-[clamp(3.75rem,9.5vw,8.25rem)] uppercase leading-[0.98] [text-shadow:0.045em_0.045em_0_#0b0e1f]">
+            <span className="enter-left block">Youssef</span>{" "}
+            <span className="enter-right block">Hassany</span>
           </h1>
-          <p className="mt-6 text-xl font-bold sm:text-2xl">
+          <p className="enter-up mt-6 text-xl font-bold sm:text-2xl">
             Software developer in Egypt
           </p>
-          <p className="mt-3 max-w-xl text-lg">
+          <p className="enter-up mt-3 max-w-xl text-lg">
             I&apos;m a software developer who loves to build stuff. I like
             taking an idea all the way to something people can actually use, from
             the interface down to the database. I work with React, Next.js and
             TypeScript, along with NestJS, Python and PostgreSQL.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="enter-up mt-8 flex flex-wrap gap-3">
             <a href={resume} download className="btn">
               <Download size={18} aria-hidden /> Download CV
             </a>
@@ -56,7 +55,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[17rem] md:max-w-none">
+        <div className="enter-photo relative mx-auto w-full max-w-[17rem] md:max-w-none">
           <div className="relative rotate-2 border-4 border-night bg-white p-2 shadow-[10px_10px_0_#0b0e1f]">
             <Image
               src="/images/profile.jpg"
@@ -81,7 +80,7 @@ export default function Hero() {
         className="sway pointer-events-none absolute left-[56%] top-0 hidden flex-col items-center lg:flex"
         aria-hidden
       >
-        <span className="h-24 w-0.5 bg-white" />
+        <span className="h-36 w-0.5 bg-white" />
         <Spider className="-mt-1 h-14 w-14 rotate-180 text-night dark:text-white" body="currentColor" />
       </div>
     </WebWall>
@@ -90,7 +89,7 @@ export default function Hero() {
 
 function Balloon() {
   return (
-    <p className="font-hand absolute -top-8 -left-6 -rotate-3 rounded-[50%] border-[3px] border-night bg-white px-6 py-3 text-lg font-bold text-night lg:-left-14">
+    <p className="enter-pop font-hand absolute -top-8 -left-6 -rotate-3 rounded-[50%] border-[3px] border-night bg-white px-6 py-3 text-lg font-bold text-night lg:-left-14">
       Hi, that&apos;s me!
       <svg
         viewBox="0 0 30 28"

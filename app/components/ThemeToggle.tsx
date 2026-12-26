@@ -10,17 +10,17 @@ export default function ThemeToggle() {
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return <div className="h-10 w-10" />;
+  if (!mounted) return <div className="w-full" />;
 
   const isDark = resolvedTheme === "dark";
 
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-10 w-10 items-center justify-center border-2 border-edge hover:bg-sun hover:text-night"
+      className="flex w-full items-center justify-center transition-colors hover:bg-sun hover:text-night"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      {isDark ? <Sun size={21} aria-hidden /> : <Moon size={21} aria-hidden />}
     </button>
   );
 }

@@ -67,7 +67,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 3.5rem;
   }
   body {
     background: var(--paper);
@@ -143,6 +143,12 @@
   .btn-plain {
     background: #fff;
   }
+  .btn-small {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.95rem;
+    box-shadow: 3px 3px 0 var(--cast);
+  }
 
   /* Printed halftone dots that fade out. Set colour with `color`. */
   .halftone {
@@ -177,6 +183,171 @@
   }
 }
 
+/* ---------- Opening scene ----------
+   0.0s  spider drops in
+   0.55s its web bursts across the page
+   1.15s the page tears open and the hero lands */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+  animation: intro-end 0s 1.9s forwards;
+}
+.intro-half {
+  position: absolute;
+  /* Wider than the screen so no gap shows when the halves slide sideways */
+  inset: 0 -15%;
+  background: #ffd21f;
+  color: #0b0e1f;
+}
+.intro-top {
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 0 66%);
+  animation: tear-up 0.6s 1.15s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+.intro-bottom {
+  clip-path: polygon(0 65.8%, 100% 33.8%, 100% 100%, 0 100%);
+  animation: tear-down 0.6s 1.15s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+.intro-web {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  animation: web-burst 0.45s 0.55s cubic-bezier(0.16, 1.3, 0.4, 1) both;
+}
+.intro-web svg {
+  stroke-width: 0.8;
+}
+.intro-spider {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -3.5rem 0 0 -3.5rem;
+  animation: spider-drop 0.6s cubic-bezier(0.3, 1.45, 0.5, 1) both;
+}
+.intro-thread {
+  position: absolute;
+  bottom: calc(100% - 0.75rem);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 100vh;
+  background: #0b0e1f;
+}
+
+.enter-left {
+  animation: slam-left 0.45s 1.45s cubic-bezier(0.16, 1.2, 0.4, 1) both;
+}
+.enter-right {
+  animation: slam-right 0.45s 1.57s cubic-bezier(0.16, 1.2, 0.4, 1) both;
+}
+.enter-up {
+  animation: rise 0.4s 1.75s ease-out both;
+}
+.enter-photo {
+  animation: photo-in 0.5s 1.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.enter-pop {
+  animation: pop 0.35s 2s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+}
+.nav-bar {
+  animation: nav-in 0.4s 1.6s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+.city-rise > g {
+  animation: city-up 0.6s 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.city-rise > g:nth-child(2) {
+  animation-delay: 1.45s;
+}
+.city-rise > g:nth-child(3) {
+  animation-delay: 1.55s;
+}
+
+/* Arrow on the closed "What I built" strips */
+.nudge {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+@keyframes nudge {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(4px);
+  }
+  85% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes intro-end {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes tear-up {
+  to {
+    transform: translate(-12%, -75%);
+  }
+}
+@keyframes tear-down {
+  to {
+    transform: translate(12%, 75%);
+  }
+}
+@keyframes web-burst {
+  from {
+    transform: scale(0) rotate(-25deg);
+  }
+}
+@keyframes spider-drop {
+  from {
+    transform: translateY(-70vh);
+  }
+}
+@keyframes slam-left {
+  from {
+    transform: translateX(-110vw);
+  }
+}
+@keyframes slam-right {
+  from {
+    transform: translateX(110vw);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) rotate(14deg) scale(1.25);
+  }
+}
+/* The balloon is tilted with `rotate`, so scaling it here keeps the tilt. */
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes nav-in {
+  from {
+    transform: translateY(-7rem);
+  }
+}
+@keyframes city-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 @keyframes sway {
   from {
     transform: rotate(-4deg);
@@ -190,7 +361,14 @@
   html {
     scroll-behavior: auto;
   }
-  .sway {
+  .intro {
+    display: none;
+  }
+  .sway,
+  .nudge,
+  .nav-bar,
+  .city-rise > g,
+  [class*="enter-"] {
     animation: none;
   }
   .btn {

@@ -88,6 +88,38 @@ export const projects: Project[] = [
     liveUrl: "https://hat-comics.com",
     featured: true,
   },
+  {
+    id: 3,
+    title: "Land",
+    tagline: "A free website builder that needs no code.",
+    description:
+      "An open-source website builder that lets individuals and small brands create, customize and publish a portfolio or landing page without writing code.",
+    metrics: "Free and open source.",
+    built: [
+      "Designed a modular, data-driven theme system, so people can switch between portfolio and brand landing page themes without losing their content.",
+      "Developed a side-by-side live editor with real-time desktop and mobile previews.",
+      "Implemented resume import for PDF and Word documents using text extraction and rule-based parsing, so profiles fill in with minimal typing.",
+      "Integrated MongoDB and Mongoose to manage user profiles, website content and uploaded assets.",
+      "Implemented email/password and Google sign-in using Better Auth.",
+      "Developed dynamic website publishing with Next.js caching and instant content revalidation when users save changes.",
+      "Added SEO metadata for each site, dynamically generated Open Graph images and sitemap entries.",
+      "Built image uploads with browser-side resizing, stored on Cloudflare R2 with MongoDB GridFS as a fallback.",
+    ],
+    stack: [
+      {
+        label: "Frontend",
+        items: ["Next.js", "TypeScript", "Tailwind CSS"],
+      },
+      {
+        label: "Backend and data",
+        items: ["MongoDB", "Mongoose", "Cloudflare R2", "Better Auth"],
+      },
+    ],
+    image: "/images/land.png",
+    liveUrl: "https://land.opsh.io",
+    githubUrl: "https://github.com/youssef-hassany/land",
+    featured: true,
+  },
 ];
 
 export const skills = [

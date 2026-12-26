@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Intro from "./components/Intro";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const display = Anton({
@@ -123,6 +124,7 @@ export default function RootLayout({
         className={`${sans.variable} ${display.variable} ${hand.variable} font-sans antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Intro />
           <Header />
           <main>{children}</main>
           <Footer />

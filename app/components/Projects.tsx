@@ -1,6 +1,10 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { SiGithub } from "react-icons/si";
+import BuiltList from "./BuiltList";
 import { projects, type Project } from "../lib/utils";
+
+const fields = ["bg-red", "bg-blue", "bg-sun"];
 
 export default function Projects() {
   if (projects.length === 0) return null;
@@ -11,14 +15,15 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="py-20 sm:py-28">
+    <section id="projects" className="py-16 sm:py-20">
       <div className="wrap">
         <h2 className="title">Projects</h2>
-        <div className="mt-14 space-y-28">
+        <div className="mt-10 space-y-8">
           {ordered.map((project, index) => (
-            <ProjectSpread
-              key={project.title}
+            <ProjectPanel
+              key={project.id}
               project={project}
+              field={fields[index % fields.length]}
               flipped={index % 2 === 1}
             />
           ))}
@@ -28,11 +33,13 @@ export default function Projects() {
   );
 }
 
-function ProjectSpread({
+function ProjectPanel({
   project,
+  field,
   flipped,
 }: {
   project: Project;
+  field: string;
   flipped: boolean;
 }) {
   const headingId = `project-${project.title
@@ -40,100 +47,81 @@ function ProjectSpread({
     .replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
-    <article aria-labelledby={headingId}>
-      <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-12">
-        <div className={`lg:col-span-7 ${flipped ? "lg:order-2" : ""}`}>
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${project.title} live site`}
-            className={`relative block p-4 sm:p-8 ${flipped ? "bg-blue" : "bg-red"}`}
-          >
-            <span
-              className="halftone absolute inset-0 text-night opacity-30 [mask-image:linear-gradient(to_top_right,black,transparent_70%)]"
-              aria-hidden
-            />
-            <Image
-              src={project.image}
-              alt={`${project.title} homepage`}
-              width={1312}
-              height={621}
-              quality={90}
-              sizes="(min-width: 1024px) 680px, 100vw"
-              className="relative block h-auto w-full border-[3px] border-night shadow-[8px_8px_0_#0b0e1f] transition-transform duration-200 hover:-translate-x-1 hover:-translate-y-1 motion-reduce:transition-none"
-            />
-          </a>
-        </div>
+    <article aria-labelledby={headingId} className="panel bg-paper">
+      <div
+        className={`grid ${flipped ? "md:grid-cols-[minmax(0,1fr)_minmax(0,40%)]" : "md:grid-cols-[minmax(0,40%)_minmax(0,1fr)]"}`}
+      >
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.title} live site`}
+          className={`group relative flex items-center border-edge p-5 max-md:border-b-[3px] lg:p-7 ${field} ${flipped ? "md:order-2 md:border-l-[3px]" : "md:border-r-[3px]"}`}
+        >
+          <span
+            className="halftone absolute inset-0 text-night opacity-25 [mask-image:linear-gradient(to_top_right,black,transparent_70%)]"
+            aria-hidden
+          />
+          <Image
+            src={project.image}
+            alt={`${project.title} homepage`}
+            width={1312}
+            height={621}
+            quality={90}
+            sizes="(min-width: 1248px) 400px, (min-width: 768px) 36vw, 90vw"
+            className="relative block h-auto w-full border-[3px] border-night shadow-[5px_5px_0_#0b0e1f] transition-transform duration-200 group-hover:-rotate-1 group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        </a>
 
-        <div className={`lg:col-span-5 ${flipped ? "lg:order-1" : ""}`}>
-          <h3
-            id={headingId}
-            className="font-display origin-bottom-left -skew-x-6 text-5xl uppercase leading-none sm:text-6xl"
-          >
-            {project.title}
-          </h3>
-          <p className="mt-4 text-xl font-semibold leading-snug">
-            {project.tagline}
-          </p>
-          <p className="mt-3 text-muted">{project.description}</p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn"
+        <div className="p-5 lg:px-8 lg:py-6">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h3
+              id={headingId}
+              className="font-display origin-bottom-left -skew-x-6 text-4xl uppercase leading-none"
             >
-              Live site <ArrowUpRight size={18} aria-hidden />
-            </a>
-            {project.githubUrl && (
+              {project.title}
+            </h3>
+            <div className="flex gap-2.5">
               <a
-                href={project.githubUrl}
+                href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-plain"
+                className="btn btn-small"
               >
-                Source code
+                Live site <ArrowUpRight size={16} aria-hidden />
               </a>
-            )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-small btn-plain"
+                >
+                  <SiGithub size={15} aria-hidden /> Code
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div className="mt-12 grid gap-x-12 gap-y-10 border-t-[3px] border-edge pt-8 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+          <p className="mt-3 font-semibold">{project.tagline}</p>
+          <p className="mt-1.5 text-[0.95rem] text-muted">
+            {project.description}
+          </p>
           {project.metrics && (
-            <p className="text-2xl font-bold leading-snug text-accent">
+            <p className="mt-2.5 text-[0.95rem] font-semibold text-accent">
               {project.metrics}
             </p>
           )}
-          <dl className="mt-6 space-y-4">
-            {project.stack.map((group) => (
-              <div key={group.label}>
-                <dt className="text-sm text-muted">{group.label}</dt>
-                <dd className="font-semibold">{group.items.join(", ")}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-3 text-sm">
+            <span className="sr-only">Built with </span>
+            {project.stack.flatMap((group) => group.items).join(" · ")}
+          </p>
         </div>
-
-        {project.built.length > 0 && (
-          <div className="lg:col-span-8">
-            <h4 className="text-xl font-bold">What I built</h4>
-            <ul className="mt-4 list-[square] gap-x-12 pl-5 marker:text-accent sm:columns-2">
-              {project.built.map((item) => (
-                <li
-                  key={item}
-                  className="mb-4 break-inside-avoid pl-1 text-[0.95rem] leading-relaxed"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
+
+      {project.built.length > 0 && (
+        <BuiltList project={project.title} items={project.built} />
+      )}
     </article>
   );
 }
