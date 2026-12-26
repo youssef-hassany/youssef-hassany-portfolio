@@ -19,77 +19,79 @@ import {
 } from "react-icons/si";
 import { Database } from "lucide-react";
 
-type Skill = { name: string; icon: IconType | typeof Database; color: string };
+type Skill = { name: string; icon: IconType | typeof Database };
 
-const groups: { label: string; note: string; skills: Skill[] }[] = [
+const groups: { label: string; note: string; look: string; skills: Skill[] }[] = [
   {
     label: "Frontend",
     note: "What people see and use",
+    look: "bg-blue text-white lg:col-span-2",
     skills: [
-      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
-      { name: "CSS3", icon: SiCss, color: "#1572B6" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-      { name: "React", icon: SiReact, color: "#61DAFB" },
-      { name: "Next.js", icon: SiNextdotjs, color: "currentColor" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-      { name: "Sass", icon: SiSass, color: "#CC6699" },
+      { name: "HTML5", icon: SiHtml5 },
+      { name: "CSS3", icon: SiCss },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "React", icon: SiReact },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Sass", icon: SiSass },
     ],
   },
   {
     label: "Backend",
     note: "What makes it all work",
+    look: "bg-sun text-night",
     skills: [
-      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-      { name: "Express", icon: SiExpress, color: "currentColor" },
-      { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
-      { name: "Python", icon: SiPython, color: "#3776AB" },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express", icon: SiExpress },
+      { name: "NestJS", icon: SiNestjs },
+      { name: "Python", icon: SiPython },
     ],
   },
   {
     label: "Data and storage",
     note: "Where everything lives",
+    look: "bg-red text-white lg:col-span-3",
     skills: [
-      { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
-      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
-      { name: "SQL", icon: Database, color: "currentColor" },
-      { name: "Prisma", icon: SiPrisma, color: "currentColor" },
-      { name: "Cloudflare R2", icon: SiCloudflare, color: "#F38020" },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "SQL", icon: Database },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Cloudflare R2", icon: SiCloudflare },
     ],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-3xl px-6 py-16">
-      <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
+    <section id="skills" className="bg-soft py-20 sm:py-28">
+      <div className="wrap">
+        <h2 className="title">Skills</h2>
 
-      <div className="mt-10 space-y-12">
-        {groups.map((group) => (
-          <div key={group.label}>
-            <div className="mb-4 flex items-baseline gap-3">
-              <h3 className="font-semibold">{group.label}</h3>
-              <p className="text-sm text-muted">{group.note}</p>
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {groups.map((group) => (
+            <div
+              key={group.label}
+              className={`panel relative isolate overflow-hidden p-5 sm:p-8 ${group.look}`}
+            >
+              <div
+                className="halftone absolute inset-0 -z-10 text-night opacity-20 [mask-image:linear-gradient(to_top_left,black,transparent_60%)]"
+                aria-hidden
+              />
+              <h3 className="text-2xl font-bold">{group.label}</h3>
+              <p>{group.note}</p>
+
+              <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:flex sm:flex-wrap sm:gap-x-9 sm:gap-y-7">
+                {group.skills.map(({ name, icon: Icon }) => (
+                  <li key={name} className="flex items-center gap-2 sm:gap-3">
+                    <Icon aria-hidden className="h-7 w-7 shrink-0 sm:h-9 sm:w-9" />
+                    <span className="font-semibold leading-tight sm:text-lg">{name}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {group.skills.map(({ name, icon: Icon, color }) => (
-                <li
-                  key={name}
-                  className="flex items-center gap-3 rounded-xl border border-line bg-soft px-4 py-3.5 transition-colors hover:border-accent"
-                >
-                  <Icon
-                    size={22}
-                    color={color}
-                    aria-hidden
-                    className="shrink-0"
-                  />
-                  <span className="text-[0.95rem] font-medium">{name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

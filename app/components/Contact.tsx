@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
-
-const inputClass =
-  "mt-1.5 w-full rounded-md border border-line bg-paper px-3 py-2.5 text-base placeholder:text-muted/70 focus:border-accent focus:outline-none";
+import { email } from "../lib/links";
+import { CornerWeb } from "./Doodles";
+import Skyline from "./Skyline";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -33,7 +33,7 @@ export default function Contact() {
           from_email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          to_email: "youssefhassany22@gmail.com",
+          to_email: email,
         },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
       );
@@ -49,85 +49,105 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="mx-auto max-w-3xl px-6 py-16">
-      <h2 className="text-2xl font-semibold tracking-tight">Contact</h2>
-      <p className="mt-4 max-w-xl text-lg">
-        I&apos;m open to software developer roles. Email is the fastest way to
-        reach me:{" "}
-        <a href="mailto:youssefhassany22@gmail.com" className="link">
-          youssefhassany22@gmail.com
-        </a>
-      </p>
+    <section
+      id="contact"
+      className="relative isolate overflow-hidden bg-blue pb-44 pt-20 text-white sm:pt-28"
+    >
+      <div
+        className="halftone absolute inset-0 -z-10 text-night opacity-25 [mask-image:linear-gradient(to_top_right,black,transparent_65%)]"
+        aria-hidden
+      />
+      <CornerWeb className="pointer-events-none absolute right-0 top-0 -z-10 w-44 opacity-35 sm:w-72 lg:w-[30rem]" />
+      <Skyline className="night-city absolute inset-x-0 bottom-0 -z-10 h-52 w-full sm:h-64 lg:h-80" />
 
-      <form onSubmit={handleSubmit} className="mt-10 max-w-xl space-y-5">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="block text-sm font-medium">
-            Name
-            <input
-              className={inputClass}
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              autoComplete="name"
-            />
-          </label>
-          <label className="block text-sm font-medium">
-            Email
-            <input
-              className={inputClass}
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              autoComplete="email"
-            />
-          </label>
+      <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div>
+          <h2 className="title">Contact</h2>
+          <p className="mt-8 max-w-md text-xl">
+            I&apos;m open to software developer roles. Email is the fastest way
+            to reach me:
+          </p>
+          <a
+            href={`mailto:${email}`}
+            className="mt-4 inline-block break-all text-xl font-bold underline decoration-sun decoration-[3px] underline-offset-8 hover:decoration-[5px] sm:text-2xl"
+          >
+            {email}
+          </a>
         </div>
-        <label className="block text-sm font-medium">
-          Subject
-          <input
-            className={inputClass}
-            name="subject"
-            value={formData.subject}
-            onChange={handleChange}
-            required
-          />
-        </label>
-        <label className="block text-sm font-medium">
-          Message
-          <textarea
-            className={`${inputClass} resize-none`}
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            required
-            rows={5}
-          />
-        </label>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 font-medium text-paper transition-opacity hover:opacity-85 disabled:opacity-60"
+        <form
+          onSubmit={handleSubmit}
+          className="panel space-y-5 bg-paper p-6 text-ink sm:p-8"
         >
-          <Send size={16} />
-          {isSubmitting ? "Sending..." : "Send message"}
-        </button>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className="block font-semibold">
+              Name
+              <input
+                className="field"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                autoComplete="name"
+              />
+            </label>
+            <label className="block font-semibold">
+              Email
+              <input
+                className="field"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                autoComplete="email"
+              />
+            </label>
+          </div>
+          <label className="block font-semibold">
+            Subject
+            <input
+              className="field"
+              name="subject"
+              value={formData.subject}
+              onChange={handleChange}
+              required
+            />
+          </label>
+          <label className="block font-semibold">
+            Message
+            <textarea
+              className="field resize-y"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              required
+              rows={5}
+            />
+          </label>
 
-        <div role="status" aria-live="polite" className="text-sm">
-          {status === "success" && (
-            <p>Message sent. I&apos;ll get back to you soon.</p>
-          )}
-          {status === "error" && (
-            <p className="text-accent">
-              The message didn&apos;t send. Try again, or email me directly at
-              youssefhassany22@gmail.com.
-            </p>
-          )}
-        </div>
-      </form>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn disabled:opacity-60"
+          >
+            <Send size={16} />
+            {isSubmitting ? "Sending..." : "Send message"}
+          </button>
+
+          <div role="status" aria-live="polite" className="text-sm">
+            {status === "success" && (
+              <p>Message sent. I&apos;ll get back to you soon.</p>
+            )}
+            {status === "error" && (
+              <p className="text-accent">
+                The message didn&apos;t send. Try again, or email me directly at{" "}
+                {email}.
+              </p>
+            )}
+          </div>
+        </form>
+      </div>
     </section>
   );
 }

@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { Caveat, Geist } from "next/font/google";
+import { Anton, Comic_Neue, Geist } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
+const display = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+});
+const hand = Comic_Neue({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-comic",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://youssef-hassany.opsh.io/"),
@@ -54,7 +63,7 @@ export const metadata: Metadata = {
     description:
       "Software developer who loves to build stuff, working with React, Next.js, NestJS and Python.",
     images: ["/images/og-image.jpg"],
-    creator: "@yourusername",
+    creator: "@ywsf_hassany",
   },
   robots: {
     index: true,
@@ -91,9 +100,9 @@ export default function RootLayout({
               jobTitle: "Software Developer",
               url: "https://youssef-hassany.opsh.io/",
               sameAs: [
-                "https://github.com/yourusername",
-                "https://linkedin.com/in/yourusername",
-                "https://twitter.com/yourusername",
+                "https://github.com/youssef-hassany",
+                "https://www.linkedin.com/in/youssef-hassany-862a37284/",
+                "https://x.com/ywsf_hassany",
               ],
               knowsAbout: [
                 "JavaScript",
@@ -111,7 +120,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${sans.variable} ${hand.variable} font-sans antialiased`}
+        className={`${sans.variable} ${display.variable} ${hand.variable} font-sans antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Header />

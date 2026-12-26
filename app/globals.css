@@ -3,21 +3,46 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #fcfcfd;
-  --soft: #f2f3f7;
-  --ink: #14161f;
-  --muted: #5b6070;
-  --line: #e4e6ee;
-  --accent: #d92b2f; /* Spider-Man red, used sparingly */
+  color-scheme: light;
+  --paper: #ffffff;
+  --soft: #eef0f8;
+  --ink: #0b0e1f;
+  --muted: #4d5369;
+  --line: #d3d7e6;
+  --accent: #cf1420;
+  /* Panel borders and their hard shadows */
+  --edge: #0b0e1f;
+  --cast: #0b0e1f;
+  /* Full-bleed colour fields */
+  --red: #d3141d;
+  --blue: #1c2f9e;
+  --sun: #ffd21f;
+  /* Hero scene */
+  --sky: #d3141d;
+  --moon: #e8323a;
+  --far: #a90d17;
+  --mid: #1c2f9e;
+  --near: #0b0e1f;
+  --window: #ffd21f;
 }
 
 .dark {
-  --paper: #0f1117;
-  --soft: #171a24;
-  --ink: #ecedf3;
-  --muted: #9aa0b4;
-  --line: #242838;
-  --accent: #ff6a64;
+  color-scheme: dark;
+  --paper: #0d1022;
+  --soft: #171c36;
+  --ink: #f0f1fa;
+  --muted: #a6acc9;
+  --line: #2c3460;
+  --accent: #ff6a70;
+  --edge: #f0f1fa;
+  --cast: #d3141d;
+  --red: #b5101a;
+  --blue: #18267d;
+  --sky: #131b5c;
+  --moon: #d3141d;
+  --far: #1f2b82;
+  --mid: #0f1545;
+  --near: #060817;
 }
 
 @theme inline {
@@ -27,42 +52,148 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-edge: var(--edge);
+  --color-red: var(--red);
+  --color-blue: var(--blue);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-near: var(--near);
+  --color-night: #0b0e1f;
   --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
+  --font-display: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
+  --font-hand: var(--font-comic), "Comic Sans MS", cursive;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
   body {
     background: var(--paper);
     color: var(--ink);
-    line-height: 1.65;
+    line-height: 1.6;
+    overflow-x: clip;
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 3px solid var(--sun);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #0b0e1f;
   }
 }
 
 @layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 78rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
   .link {
     text-decoration: underline;
-    text-decoration-color: var(--line);
+    text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
-    transition: text-decoration-color 0.15s;
   }
   .link:hover {
-    text-decoration-color: var(--accent);
+    text-decoration-thickness: 4px;
+  }
+
+  /* Section titles, set like a comic masthead */
+  .title {
+    font-family: var(--font-anton), Impact, "Arial Narrow Bold", sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.25rem, 8vw, 6rem);
+    line-height: 1;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    transform-origin: left bottom;
+  }
+
+  /* Inked comic panel */
+  .panel {
+    border: 3px solid var(--edge);
+    box-shadow: 8px 8px 0 var(--cast);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.5rem;
+    border: 3px solid #0b0e1f;
+    background: var(--sun);
+    color: #0b0e1f;
+    padding: 0.5rem 1.25rem;
+    font-weight: 700;
+    box-shadow: 4px 4px 0 var(--cast);
+    transition:
+      transform 0.12s,
+      box-shadow 0.12s;
+  }
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--cast);
+  }
+  .btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--cast);
+  }
+  .btn-plain {
+    background: #fff;
+  }
+
+  /* Printed halftone dots that fade out. Set colour with `color`. */
+  .halftone {
+    background-image: radial-gradient(currentColor 28%, transparent 30%);
+    background-size: 12px 12px;
+  }
+
+  .field {
+    margin-top: 0.375rem;
+    width: 100%;
+    border: 2px solid var(--edge);
+    background: var(--paper);
+    padding: 0.7rem 0.85rem;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .field:focus {
+    outline: 3px solid var(--sun);
+    outline-offset: 0;
+  }
+
+  /* Skyline recoloured to sit on the blue contact field */
+  .night-city {
+    --far: #17277f;
+    --mid: #111c5e;
+    --near: #0b0e1f;
+  }
+
+  .sway {
+    transform-origin: top center;
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .sway {
+    animation: none;
+  }
+  .btn {
+    transition: none;
   }
 }

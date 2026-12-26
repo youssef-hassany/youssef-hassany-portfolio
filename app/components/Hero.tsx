@@ -1,85 +1,111 @@
 import Image from "next/image";
-import { CornerWeb, NoteArrow } from "./Doodles";
-
-const links = [
-  { href: "/Youssef-Hassany-Resume.pdf", label: "CV", external: false },
-  {
-    href: "https://github.com/youssef-hassany",
-    label: "GitHub",
-    external: true,
-  },
-  {
-    href: "https://www.linkedin.com/in/youssef-hassany-862a37284/",
-    label: "LinkedIn",
-    external: true,
-  },
-  { href: "https://x.com/ywsf_hassany", label: "X", external: true },
-  {
-    href: "mailto:youssefhassany22@gmail.com",
-    label: "Email",
-    external: false,
-  },
-];
+import { Download } from "lucide-react";
+import { links, resume } from "../lib/links";
+import { CornerWeb, Spider } from "./Doodles";
+import Skyline from "./Skyline";
+import WebWall from "./WebWall";
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative mx-auto max-w-3xl px-6 pb-16 pt-16 sm:pt-24"
-    >
-      <CornerWeb className="pointer-events-none absolute right-0 top-0 w-48 text-ink opacity-[0.12] sm:w-64" />
+    <WebWall className="relative isolate overflow-hidden bg-sky text-white">
+      {/* Scene */}
+      <div
+        className="absolute -right-24 top-10 -z-10 aspect-square w-[34rem] rounded-full bg-[var(--moon)] sm:right-[2%] lg:w-[42rem]"
+        aria-hidden
+      />
+      <div
+        className="halftone absolute inset-0 -z-10 text-night opacity-25 [mask-image:linear-gradient(to_top,black,transparent_75%)]"
+        aria-hidden
+      />
+      <CornerWeb className="pointer-events-none absolute right-0 top-0 -z-10 w-44 opacity-45 sm:w-72 lg:w-[34rem]" />
+      <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-52 w-full sm:h-64 lg:h-80" />
 
-      <div className="relative flex items-center gap-5">
-        <div className="relative shrink-0">
-          <Image
-            src="/images/profile.jpg"
-            alt="Youssef Hassany"
-            width={96}
-            height={96}
-            priority
-            className="h-24 w-24 rounded-full border border-line object-cover"
-          />
-          <p className="font-hand absolute -top-7 left-24 hidden -rotate-6 items-start gap-1 whitespace-nowrap text-2xl text-accent sm:flex">
-            <NoteArrow className="mt-3 h-7 w-9 -scale-x-100 rotate-[200deg]" />
-            hi, that&apos;s me
-          </p>
-        </div>
+      <div className="wrap grid items-center gap-x-12 gap-y-14 pb-36 pt-12 sm:pt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,23rem)] lg:pb-44 lg:pt-10">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Youssef Hassany
+          <h1 className="font-display origin-bottom-left -skew-x-6 text-[clamp(4.25rem,11.5vw,10rem)] uppercase leading-[0.98] [text-shadow:0.045em_0.045em_0_#0b0e1f]">
+            Youssef
+            <br />
+            Hassany
           </h1>
-          <p className="mt-1 text-muted">Software developer in Egypt</p>
+          <p className="mt-6 text-xl font-bold sm:text-2xl">
+            Software developer in Egypt
+          </p>
+          <p className="mt-3 max-w-xl text-lg">
+            I&apos;m a software developer who loves to build stuff. I like
+            taking an idea all the way to something people can actually use, from
+            the interface down to the database. I work with React, Next.js and
+            TypeScript, along with NestJS, Python and PostgreSQL.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={resume} download className="btn">
+              <Download size={18} aria-hidden /> Download CV
+            </a>
+            {links.map(({ label, href, icon: Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                className="btn btn-plain"
+                {...(external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <Icon size={18} aria-hidden /> {label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[17rem] md:max-w-none">
+          <div className="relative rotate-2 border-4 border-night bg-white p-2 shadow-[10px_10px_0_#0b0e1f]">
+            <Image
+              src="/images/profile.jpg"
+              alt="Youssef Hassany"
+              width={720}
+              height={900}
+              priority
+              sizes="(min-width: 1024px) 368px, 272px"
+              className="aspect-[4/5] w-full object-cover object-top"
+            />
+            <p className="font-hand absolute -bottom-5 -left-4 flex items-center gap-2 border-[3px] border-night bg-sun px-4 py-1.5 text-lg font-bold text-night">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#138a3d]" aria-hidden />
+              Open to work
+            </p>
+          </div>
+          <Balloon />
         </div>
       </div>
 
-      <div className="mt-10 max-w-2xl space-y-5 text-lg">
-        <p>
-          I&apos;m a software developer who loves to build stuff. I like taking
-          an idea all the way to something people can actually use, from the
-          interface down to the database. I work with React, Next.js and
-          TypeScript, along with NestJS, Python and PostgreSQL.
-        </p>
+      {/* Spider on its thread */}
+      <div
+        className="sway pointer-events-none absolute left-[56%] top-0 hidden flex-col items-center lg:flex"
+        aria-hidden
+      >
+        <span className="h-24 w-0.5 bg-white" />
+        <Spider className="-mt-1 h-14 w-14 rotate-180 text-night dark:text-white" body="currentColor" />
       </div>
+    </WebWall>
+  );
+}
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <span className="inline-flex items-center gap-2 text-sm">
-          <span className="h-2 w-2 rounded-full bg-green-500" aria-hidden />
-          Open to work
-        </span>
-        {links.map((l) => (
-          <a
-            key={l.label}
-            href={l.href}
-            className="link"
-            {...(l.external
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-            {...(l.label === "CV" ? { download: true } : {})}
-          >
-            {l.label}
-          </a>
-        ))}
-      </div>
-    </section>
+function Balloon() {
+  return (
+    <p className="font-hand absolute -top-8 -left-6 -rotate-3 rounded-[50%] border-[3px] border-night bg-white px-6 py-3 text-lg font-bold text-night lg:-left-14">
+      Hi, that&apos;s me!
+      <svg
+        viewBox="0 0 30 28"
+        className="absolute -bottom-[22px] right-9 w-7"
+        aria-hidden
+      >
+        <path d="M2 0 C6 12 14 22 28 27 C22 18 20 10 20 0Z" fill="#fff" />
+        <path
+          d="M2 3 C6 13 14 22 28 27 C22 18 20 10 20 2"
+          fill="none"
+          stroke="#0b0e1f"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </p>
   );
 }

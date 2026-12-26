@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Skills />
       <Projects />
+      <Skills />
       <Contact />
     </>
   );

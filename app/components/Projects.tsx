@@ -1,8 +1,6 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
-import { projects } from "../lib/utils";
-
-type Project = (typeof projects)[number];
+import { ArrowUpRight } from "lucide-react";
+import { projects, type Project } from "../lib/utils";
 
 export default function Projects() {
   if (projects.length === 0) return null;
@@ -13,115 +11,129 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="mx-auto max-w-3xl px-6 py-16">
-      <h2 className="text-2xl font-semibold tracking-tight">Projects</h2>
-
-      <div className="mt-8 divide-y divide-line">
-        {ordered.map((project, index) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            priority={index === 0}
-          />
-        ))}
+    <section id="projects" className="py-20 sm:py-28">
+      <div className="wrap">
+        <h2 className="title">Projects</h2>
+        <div className="mt-14 space-y-28">
+          {ordered.map((project, index) => (
+            <ProjectSpread
+              key={project.title}
+              project={project}
+              flipped={index % 2 === 1}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function ProjectCard({
+function ProjectSpread({
   project,
-  priority,
+  flipped,
 }: {
   project: Project;
-  priority: boolean;
+  flipped: boolean;
 }) {
   const headingId = `project-${project.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
-    <article aria-labelledby={headingId} className="py-12 first:pt-0 last:pb-0">
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.title} live site`}
-        className="block max-w-lg overflow-hidden rounded-xl border border-line bg-soft"
-      >
-        <Image
-          src={project.image}
-          alt={`${project.title} homepage`}
-          // Placeholder ratio only; the real image's own ratio is used once
-          // loaded (h-auto), so nothing is cropped.
-          width={1440}
-          height={900}
-          quality={90}
-          priority={priority}
-          sizes="(min-width: 560px) 512px, 100vw"
-          className="block h-auto w-full"
-        />
-      </a>
-
-      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 id={headingId} className="text-2xl font-semibold">
-          {project.title}
-        </h3>
-        <div className="flex items-center gap-5 text-sm">
+    <article aria-labelledby={headingId}>
+      <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-12">
+        <div className={`lg:col-span-7 ${flipped ? "lg:order-2" : ""}`}>
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="link inline-flex items-center gap-1.5"
+            aria-label={`Open ${project.title} live site`}
+            className={`relative block p-4 sm:p-8 ${flipped ? "bg-blue" : "bg-red"}`}
           >
-            Live site <ExternalLink size={14} />
+            <span
+              className="halftone absolute inset-0 text-night opacity-30 [mask-image:linear-gradient(to_top_right,black,transparent_70%)]"
+              aria-hidden
+            />
+            <Image
+              src={project.image}
+              alt={`${project.title} homepage`}
+              width={1312}
+              height={621}
+              quality={90}
+              sizes="(min-width: 1024px) 680px, 100vw"
+              className="relative block h-auto w-full border-[3px] border-night shadow-[8px_8px_0_#0b0e1f] transition-transform duration-200 hover:-translate-x-1 hover:-translate-y-1 motion-reduce:transition-none"
+            />
           </a>
-          {project.githubUrl && (
+        </div>
+
+        <div className={`lg:col-span-5 ${flipped ? "lg:order-1" : ""}`}>
+          <h3
+            id={headingId}
+            className="font-display origin-bottom-left -skew-x-6 text-5xl uppercase leading-none sm:text-6xl"
+          >
+            {project.title}
+          </h3>
+          <p className="mt-4 text-xl font-semibold leading-snug">
+            {project.tagline}
+          </p>
+          <p className="mt-3 text-muted">{project.description}</p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={project.githubUrl}
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="link"
+              className="btn"
             >
-              Source code
+              Live site <ArrowUpRight size={18} aria-hidden />
             </a>
-          )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-plain"
+              >
+                Source code
+              </a>
+            )}
+          </div>
         </div>
       </div>
 
-      <p className="mt-1 text-muted">{project.tagline}</p>
-
-      <ul
-        aria-label={`Technologies used in ${project.title}`}
-        className="mt-4 flex flex-wrap gap-2"
-      >
-        {project.stack
-          .flatMap((group) => group.items)
-          .map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-line bg-soft px-3 py-1 text-sm font-medium"
-            >
-              {tech}
-            </li>
-          ))}
-      </ul>
-
-      <p className="mt-4">{project.description}</p>
-      {project.metrics && (
-        <p className="mt-3 font-medium text-accent">{project.metrics}</p>
-      )}
-
-      {project.built && project.built.length > 0 && (
-        <>
-          <h4 className="mt-10 font-semibold">What I built</h4>
-          <ul className="mt-3 list-disc space-y-2.5 pl-5 marker:text-accent">
-            {project.built.map((item) => (
-              <li key={item}>{item}</li>
+      <div className="mt-12 grid gap-x-12 gap-y-10 border-t-[3px] border-edge pt-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          {project.metrics && (
+            <p className="text-2xl font-bold leading-snug text-accent">
+              {project.metrics}
+            </p>
+          )}
+          <dl className="mt-6 space-y-4">
+            {project.stack.map((group) => (
+              <div key={group.label}>
+                <dt className="text-sm text-muted">{group.label}</dt>
+                <dd className="font-semibold">{group.items.join(", ")}</dd>
+              </div>
             ))}
-          </ul>
-        </>
-      )}
+          </dl>
+        </div>
+
+        {project.built.length > 0 && (
+          <div className="lg:col-span-8">
+            <h4 className="text-xl font-bold">What I built</h4>
+            <ul className="mt-4 list-[square] gap-x-12 pl-5 marker:text-accent sm:columns-2">
+              {project.built.map((item) => (
+                <li
+                  key={item}
+                  className="mb-4 break-inside-avoid pl-1 text-[0.95rem] leading-relaxed"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </article>
   );
 }
